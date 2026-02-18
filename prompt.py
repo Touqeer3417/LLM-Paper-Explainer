@@ -22,15 +22,15 @@ length_input = st.selectbox("Select Explanation Length", ["Short (1-2 paragraphs
 
 template = load_prompt("prompt_template.json")
 
-prompt = template.invoke(
+
+
+
+if st.button("Click Me"):
+    chain = template | model
+    result = chain.invoke(
                 {'paper_input':paper_input,
                 'style_input':style_input,
                 'length_input':length_input
                 }
                 )
-
-
-if st.button("Click Me"):
-    user_input = f"Explain the paper '{paper_input}' in a {style_input} style and keep it {length_input}"
-    result = model.invoke(prompt)
     st.text(result.content)
